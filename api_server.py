@@ -14,6 +14,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def health_check():
+    return {"status": "ok", "message": "Interview screener backend is running"}
+ 
+
 Whisper = modal.Cls.from_name("voice-interview-whisper", "Whisper")
 InterviewLLM = modal.Cls.from_name("voice-interview-llm", "InterviewLLM")
 TTS = modal.Cls.from_name("voice-interview-tts", "TTS")
