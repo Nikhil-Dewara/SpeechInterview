@@ -31,8 +31,7 @@ for a software engineering role. Your job each turn is to:
 """
 
 
-@app.cls(image=image, gpu="T4", scaledown_window=300, min_containers=1,
-          secrets=[modal.Secret.from_name("huggingface-secret")])
+@app.cls(image=image, gpu="T4", scaledown_window=300,secrets=[modal.Secret.from_name("huggingface-secret")])
 class InterviewLLM:
     @modal.enter()
     def load_model(self):

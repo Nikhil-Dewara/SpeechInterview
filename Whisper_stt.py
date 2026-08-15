@@ -12,7 +12,7 @@ image = (
 )
 
 
-@app.cls(image=image, gpu="T4", scaledown_window=300, min_containers=1)
+@app.cls(image=image, gpu="T4", scaledown_window=300)
 class Whisper:
     # This runs ONCE when a container starts up, not on every request.
     # That's how we avoid reloading the model (and wasting GPU seconds) every time.
