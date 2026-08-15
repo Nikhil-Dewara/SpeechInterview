@@ -7,7 +7,8 @@ image = modal.Image.debian_slim().pip_install("transformers", "torch", "scipy")
 MODEL_NAME = "facebook/mms-tts-eng"
 
 
-@app.cls(image=image, gpu="T4", secrets=[modal.Secret.from_name("huggingface-secret")], scaledown_window=300)
+@app.cls(image=image, gpu="T4", secrets=[modal.Secret.from_name("huggingface-secret")],
+          scaledown_window=300, min_containers=1)
 class TTS:
     @modal.enter()
     def load_model(self):

@@ -31,7 +31,8 @@ for a software engineering role. Your job each turn is to:
 """
 
 
-@app.cls(image=image, gpu="T4", scaledown_window=300, secrets=[modal.Secret.from_name("huggingface-secret")])
+@app.cls(image=image, gpu="T4", scaledown_window=300, min_containers=1,
+          secrets=[modal.Secret.from_name("huggingface-secret")])
 class InterviewLLM:
     @modal.enter()
     def load_model(self):
@@ -63,9 +64,12 @@ class InterviewLLM:
 
         outputs = self.model.generate(
             **inputs,
-            max_new_tokens=60,
-            temperature=0.7,
-            do_sample=True,
+            max_new_tokens=40,      # was 60 — your prompt already asks for 1-2 short
+                                     # sentences, so the extra headroom wasn't needed
+            do_sample=False,        # was True with temperature=0.7 — sampling adds
+                                     # real overhead per token; greedy decoding is
+                                     # faster and plenty consistent for short
+                                     # interview follow-up questions
         )
 
         # The output includes our original prompt text too, so we slice
